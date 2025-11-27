@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoMart – Shop Green, Live Clean</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f6f5f0;
+      color: #3a4d39;
+    }
+    .navbar {
+      background-color: #e6f4ea;
+      box-shadow: 0 2px 8px rgba(60, 80, 60, 0.04);
+    }
+    .navbar-brand {
+      font-weight: 600;
+      color: #3a7d4b !important;
+      letter-spacing: 1px;
+    }
+    .nav-link {
+      color: #3a4d39 !important;
+      font-weight: 500;
+      margin-right: 1rem;
+    }
+    .nav-link.active, .nav-link:hover {
+      color: #6bbf59 !important;
+    }
+    .cart-badge {
+      background: #6bbf59;
+      color: #fff;
+      font-size: 0.8rem;
+      border-radius: 50%;
+      padding: 0.2em 0.5em;
+      position: absolute;
+      top: 0;
+      right: -10px;
+    }
+    .hero-section {
+      background: url('https://corsearch.com/wp-content/uploads/2022/11/LinkedIn-Post-Template-82.jpg') center/cover no-repeat;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-overlay {
+      background: rgba(246, 245, 240, 0.85);
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 3rem 1rem;
+      animation: fadeInDown 1.2s;
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .hero-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #3a7d4b;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+    .hero-slogan {
+      font-size: 1.4rem;
+      color: #6bbf59;
+      margin-bottom: 2rem;
+    }
+    .btn-eco {
+      background: #6bbf59;
+      color: #fff;
+      border-radius: 30px;
+      padding: 0.7em 2em;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-eco:hover {
+      background: #3a7d4b;
+      transform: translateY(-2px) scale(1.04);
+      color: #fff;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #3a7d4b;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .product-card {
+      background: #fff;
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(60, 80, 60, 0.07);
+      transition: transform 0.18s, box-shadow 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(60, 80, 60, 0.13);
+    }
+    .product-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      transition: transform 0.3s;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.07);
+    }
+    .eco-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: #e6f4ea;
+      color: #3a7d4b;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 0.25em 0.8em;
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+      box-shadow: 0 1px 4px rgba(60, 80, 60, 0.07);
+    }
+    .add-cart-btn {
+      background: #6bbf59;
+      color: #fff;
+      border-radius: 20px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .add-cart-btn:hover {
+      background: #3a7d4b;
+      color: #fff;
+      transform: scale(1.05);
+    }
+    .filter-btn {
+      background: #e6f4ea;
+      color: #3a7d4b;
+      border-radius: 20px;
+      margin: 0 0.3em 0.7em 0;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #6bbf59;
+      color: #fff;
+    }
+    .testimonial-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(60, 80, 60, 0.07);
+      padding: 1.5rem;
+      margin: 1rem 0.5rem;
+      text-align: center;
+      min-height: 220px;
+    }
+    .testimonial-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 3px solid #e6f4ea;
+    }
+    .footer {
+      background: #e6f4ea;
+      color: #3a4d39;
+      padding: 2.5rem 0 1rem 0;
+      margin-top: 3rem;
+    }
+    .footer .fa-brands, .footer .fa-solid {
+      color: #6bbf59;
+      font-size: 1.3rem;
+      margin-right: 1.1em;
+      transition: color 0.2s;
+    }
+    .footer .fa-brands:hover, .footer .fa-solid:hover {
+      color: #3a7d4b;
+    }
+    .newsletter-bar input[type="email"] {
+      border-radius: 20px 0 0 20px;
+      border: 1px solid #c3d9c7;
+      padding: 0.6em 1em;
+      outline: none;
+      width: 220px;
+      max-width: 100%;
+    }
+    .newsletter-bar button {
+      border-radius: 0 20px 20px 0;
+      background: #6bbf59;
+      color: #fff;
+      border: none;
+      padding: 0.6em 1.5em;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .newsletter-bar button:hover {
+      background: #3a7d4b;
+    }
+    @media (max-width: 767px) {
+      .hero-title { font-size: 2rem; }
+      .hero-section { min-height: 50vh; }
+      .product-img { height: 130px; }
+      .section-title { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-offset="80" tabindex="0">
+
+  <!-- Navbar -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg navbar-light sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-leaf me-2"></i> EcoMart
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#shop">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+          <li class="nav-item position-relative ms-3">
+            <a class="nav-link" href="cart.html">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span id="cartCount" class="cart-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section position-relative">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1 class="hero-title">
+        Shop Green, Live Clean
+      </h1>
+      <p class="hero-slogan">
+        Discover eco-friendly products for a sustainable lifestyle 🌿
+      </p>
+      <a href="shop.html" class="btn btn-eco btn-lg shadow-sm">Shop Now <i class="fa-solid fa-arrow-right ms-2"></i></a>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section id="shop" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4"><i class="fa-solid fa-bag-shopping me-2"></i>Our Eco Products</h2>
+      <!-- Filters -->
+      <div class="d-flex flex-wrap justify-content-center mb-4" id="filterBar">
+        <button class="btn filter-btn active" data-filter="all">All</button>
+        <button class="btn filter-btn" data-filter="Bags">Bags</button>
+        <button class="btn filter-btn" data-filter="Bottles">Bottles</button>
+        <button class="btn filter-btn" data-filter="Clothing">Clothing</button>
+        <button class="btn filter-btn" data-filter="Stationery">Stationery</button>
+      </div>
+      <!-- Product Grid -->
+      <div class="row g-4" id="productGrid">
+        <!-- Product Card Example -->
+        <!-- Products will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <h2 class="section-title mb-4"><i class="fa-solid fa-quote-left me-2"></i>What our eco-warriors say</h2>
+      <div class="row justify-content-center" id="testimonialRow">
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" class="testimonial-avatar mb-2">
+            <p class="mb-2">"EcoMart makes it so easy to shop sustainably. The products are high quality and the packaging is always eco-friendly!"</p>
+            <div class="fw-semibold">Priya S.</div>
+            <div class="text-muted small"><i class="fa-solid fa-leaf me-1"></i> Eco Enthusiast</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" class="testimonial-avatar mb-2">
+            <p class="mb-2">"I love the variety of green products. The reusable bags and bottles are my favorites!"</p>
+            <div class="fw-semibold">Rahul M.</div>
+            <div class="text-muted small"><i class="fa-solid fa-recycle me-1"></i> Zero Waste Advocate</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="User" class="testimonial-avatar mb-2">
+            <p class="mb-2">"Fast delivery and a beautiful, easy-to-use website. I feel good about every purchase!"</p>
+            <div class="fw-semibold">Emily R.</div>
+            <div class="text-muted small"><i class="fa-solid fa-bag-shopping me-1"></i> Green Shopper</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section id="about" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4"><i class="fa-solid fa-seedling me-2"></i>About EcoMart</h2>
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="https://repository-images.githubusercontent.com/376747476/d4e4e0b7-210c-4bae-b3f0-d6fb2e28410b" alt="About EcoMart" class="img-fluid rounded-4 shadow-sm">
+        </div>
+        <div class="col-md-6">
+          <p class="fs-5 mb-3">
+            <strong>EcoMart</strong> is on a mission to make sustainable living accessible and stylish. We carefully curate eco-friendly products that help you reduce your carbon footprint, support ethical brands, and live a greener life.
+          </p>
+          <ul class="list-unstyled mb-3">
+            <li class="mb-2"><i class="fa-solid fa-leaf text-success me-2"></i> 100% eco-friendly & sustainable products</li>
+            <li class="mb-2"><i class="fa-solid fa-recycle text-success me-2"></i> Reusable, recyclable, and biodegradable options</li>
+            <li class="mb-2"><i class="fa-solid fa-hand-holding-heart text-success me-2"></i> Supporting fair trade & ethical sourcing</li>
+          </ul>
+          <p class="mb-0">Join us in making every purchase a step towards a cleaner, greener planet!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form -->
+  <section id="contact" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="section-title mb-4"><i class="fa-solid fa-envelope me-2"></i>Contact Us</h2>
+      <div class="row justify-content-center">
+        <div class="col-md-7">
+          <form>
+            <div class="mb-3">
+              <label for="contactName" class="form-label">Name</label>
+              <input type="text" class="form-control" id="contactName" placeholder="Your Name" required>
+            </div>
+            <div class="mb-3">
+              <label for="contactEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="contactEmail" placeholder="you@email.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="contactMessage" class="form-label">Message</label>
+              <textarea class="form-control" id="contactMessage" rows="4" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-eco">Send Message <i class="fa-solid fa-paper-plane ms-2"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer mt-5">
+    <div class="container">
+      <div class="row align-items-center mb-4">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <div class="newsletter-bar d-flex flex-wrap align-items-center">
+            <form class="d-flex" id="newsletterForm" autocomplete="off">
+              <input type="email" class="form-control me-2" placeholder="Subscribe to our newsletter" required>
+              <button type="submit" class="btn">Subscribe <i class="fa-solid fa-envelope-open-text ms-1"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="#" class="me-2"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="me-2"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="me-2"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="me-2"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="me-2"><i class="fa-solid fa-leaf"></i></a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md text-md-center small">
+          &copy; 2024 EcoMart. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Vanilla JS for interactivity -->
+  <script>
+    // Product Data
+    const products = [
+      {
+        id: 1,
+        name: "Reusable Jute Tote Bag",
+        price: 250,
+        image: "jute bag.avif",
+        category: "Bags",
+        ecoTag: "100% Natural"
+      },
+      {
+        id: 2,
+        name: "Bamboo Water Bottle",
+        price: 399,
+        image: "https://5.imimg.com/data5/SELLER/Default/2021/2/IA/CT/IV/9941623/bamboo-water-bottle-1000x1000.jpg",
+        category: "Bottles",
+        ecoTag: "BPA Free"
+      },
+      {
+        id: 3,
+        name: "Organic Cotton T-shirt",
+        price: 149,
+        image: "https://5.imimg.com/data5/SELLER/Default/2023/9/340402385/OK/FI/UJ/105133959/organic-cotton-t-shirt-1000x1000.jpg",
+        category: "Clothing",
+        ecoTag: "Organic"
+      },
+      {
+        id: 4,
+        name: "Recycled Paper Notebook",
+        price: 90,
+        image: "https://m.media-amazon.com/images/I/61e+teUXjTL._UF1000,1000_QL80_.jpg",
+        category: "Stationery",
+        ecoTag: "Recycled"
+      },
+      {
+        id: 5,
+        name: "Stainless Steel Straw Set",
+        price: 249,
+        image: "https://kavipoetryart.in/cdn/shop/files/Straw.jpg?v=1695922122",
+        category: "Bottles",
+        ecoTag: "Reusable"
+      },
+      {
+        id: 6,
+        name: "Eco-friendly Lunch Box",
+        price: 499,
+        image: "https://www.ecojiko.co.uk/cdn/shop/files/LunchboxatOffice1.jpg?v=1712062682&width=1946",
+        category: "Bags",
+        ecoTag: "Biodegradable"
+      },
+      {
+        id: 7,
+        name: "Plantable Seed Pen",
+        price: 90,
+        image: "https://static.wixstatic.com/media/673d93_b909b34135504486b2bd6d50e95fe0f2~mv2.jpg/v1/fill/w_520,h_694,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/673d93_b909b34135504486b2bd6d50e95fe0f2~mv2.jpg",
+        category: "Stationery",
+        ecoTag: "Plantable"
+      },
+      {
+        id: 8,
+        name: "Hemp Fabric Scarf",
+        price: 999,
+        image: "https://5.imimg.com/data5/ECOM/Default/2024/7/438691374/YL/ZV/JU/159110959/mauve-hemp-fabric-unisex-stole-rasa-home-sustainable-womens-scarf-brown-living-ssrh12-166725-500x500.jpg",
+        category: "Clothing",
+        ecoTag: "Sustainable"
+      }
+    ];
+
+    // Render Products
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      let filtered = filter === "all" ? products : products.filter(p => p.category === filter);
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-12 text-center text-muted py-5">No products found in this category.</div>';
+        return;
+      }
+      filtered.forEach(product => {
+        grid.innerHTML += `
+          <div class="col-sm-6 col-md-4 col-lg-3 d-flex">
+            <div class="card product-card flex-fill shadow-sm mb-2 animate__animated animate__fadeIn">
+              <span class="eco-badge"><i class="fa-solid fa-leaf me-1"></i>${product.ecoTag}</span>
+              <img src="${product.image}" alt="${product.name}" class="product-img">
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title mb-2">${product.name}</h5>
+                <div class="mb-2 fw-semibold text-success">$${product.price.toFixed(2)}</div>
+                <button class="btn add-cart-btn mt-auto" data-id="${product.id}">
+                  <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Product Filter
+    document.getElementById('filterBar').addEventListener('click', function(e) {
+      if (e.target.classList.contains('filter-btn')) {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        renderProducts(e.target.dataset.filter);
+      }
+    });
+
+    // Cart Badge
+    // Handle "Add to Cart"
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.add-cart-btn')) {
+    const id = parseInt(e.target.closest('.add-cart-btn').dataset.id);
+    const product = products.find(p => p.id === id);
+
+    let cart = JSON.parse(localStorage.getItem('ecomart_cart')) || [];
+
+    const existingIndex = cart.findIndex(item => item.id === product.id);
+
+    if (existingIndex !== -1) {
+      cart[existingIndex].quantity += 1;
+    } else {
+      cart.push({ ...product, quantity: 1 });
+    }
+
+    localStorage.setItem('ecomart_cart', JSON.stringify(cart));
+    updateCartBadge();
+  }
+});
+
+// Update cart badge
+function updateCartBadge() {
+  const cart = JSON.parse(localStorage.getItem('ecomart_cart')) || [];
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+// Call once on page load to refresh badge
+updateCartBadge();
+
+
+    // Smooth Scrolling
+    document.querySelectorAll('a.nav-link[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({
+            top: target.offsetTop - 70,
+            behavior: 'smooth'
+          });
+          // Update active link
+          document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+        }
+      });
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const input = this.querySelector('input[type="email"]');
+      input.value = '';
+      input.placeholder = "Thank you for subscribing!";
+      setTimeout(() => {
+        input.placeholder = "Subscribe to our newsletter";
+      }, 2500);
+    });
+
+    // Animate on scroll (simple fade-in for sections)
+    function revealOnScroll() {
+      document.querySelectorAll('.section-title').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+          el.classList.add('animate__animated', 'animate__fadeInDown');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+
+    // Initial Render
+    renderProducts();
+
+    // Optional: Animate hero text on load
+    window.onload = function() {
+      revealOnScroll();
+    };
+  </script>
+  <!-- Animate.css for fade/zoom (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>    
+</body>
+</html>

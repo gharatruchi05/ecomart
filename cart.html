@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoMart Cart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    body {
+      background: #f6fbf7;
+      color: #3a4d39;
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    }
+    .navbar {
+      background: #e6f4ea;
+      box-shadow: 0 2px 8px rgba(106,191,89,0.04);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #3a7d4b !important;
+      font-size: 1.5rem;
+    }
+    .cart-badge {
+      background: #6bbf59;
+      color: #fff;
+      font-size: 0.85rem;
+      border-radius: 50%;
+      padding: 0.25em 0.6em;
+      position: absolute;
+      top: 0;
+      right: -10px;
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(106,191,89,0.15);
+    }
+    .cart-table th, .cart-table td {
+      vertical-align: middle;
+      text-align: center;
+    }
+    .cart-table img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #e6f4ea;
+    }
+    .qty-btn {
+      background: #e6f4ea;
+      border: none;
+      color: #3a7d4b;
+      font-size: 1.1rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+    .qty-btn:hover {
+      background: #6bbf59;
+      color: #fff;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #e74c3c;
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+    .remove-btn:hover {
+      color: #b92d1f;
+    }
+    .grand-total {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #3a7d4b;
+    }
+    .btn-eco {
+      background: #6bbf59;
+      color: #fff;
+      border: none;
+      border-radius: 24px;
+      padding: 0.7em 2em;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-eco:hover {
+      background: #3a7d4b;
+      color: #fff;
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .empty-cart .fa-cart-shopping {
+      font-size: 3.5rem;
+      color: #6bbf59;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 767px) {
+      .cart-table th, .cart-table td {
+        font-size: 0.97rem;
+        padding: 0.5rem;
+      }
+      .cart-table img {
+        width: 44px;
+        height: 44px;
+      }
+      .grand-total {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fa-solid fa-leaf me-2"></i> EcoMart
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#shop">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#contact">Contact</a>
+          </li>
+          <li class="nav-item position-relative ms-3">
+            <a class="nav-link active" href="cart.html">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span id="cartCount" class="cart-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Section -->
+  <section class="container py-5" id="cartSection">
+    <h2 class="mb-4 fw-bold"><i class="fa-solid fa-bag-shopping me-2"></i>Your Cart</h2>
+    <div id="cartContent"></div>
+  </section>
+
+  <!-- Bootstrap JS (for navbar toggler) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // --- Cart Utility Functions ---
+    function getCart() {
+      let cart = localStorage.getItem('ecomart_cart');
+      return cart ? JSON.parse(cart) : [];
+    }
+    
+    function setCart(cart) {
+      localStorage.setItem('ecomart_cart', JSON.stringify(cart));
+    }
+    
+    function updateCartCount() {
+      const cart = getCart();
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = count;
+    }
+    
+    function formatPrice(price) {
+      return '₹' + price.toFixed(2);
+    }
+
+    // --- Render Cart Table ---
+    function renderCart() {
+      const cart = getCart();
+      const cartContent = document.getElementById('cartContent');
+      
+      if (cart.length === 0) {
+        cartContent.innerHTML = `
+          <div class="empty-cart">
+            <i class="fa-solid fa-cart-shopping mb-3"></i>
+            <h4 class="mb-2">Your cart is empty!</h4>
+            <p class="mb-4 text-muted">Looks like you haven't added anything yet.</p>
+            <a href="index.html#shop" class="btn btn-eco">
+              <i class="fa-solid fa-arrow-left me-2"></i>Continue Shopping
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      let rows = cart.map(item => `
+        <tr data-id="${item.id}">
+          <td>
+            <img src="${item.image}" alt="${item.name}" class="shadow-sm">
+          </td>
+          <td class="fw-semibold">${item.name}</td>
+          <td>${formatPrice(item.price)}</td>
+          <td>
+            <div class="d-flex justify-content-center align-items-center">
+              <button class="qty-btn me-2" data-action="decrease" title="Decrease quantity">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="mx-1 fw-semibold" style="min-width:2em;display:inline-block;">${item.quantity}</span>
+              <button class="qty-btn ms-2" data-action="increase" title="Increase quantity">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </td>
+          <td class="fw-semibold">${formatPrice(item.price * item.quantity)}</td>
+          <td>
+            <button class="remove-btn" title="Remove from cart">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      let grandTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      cartContent.innerHTML = `
+        <div class="table-responsive">
+          <table class="table cart-table align-middle bg-white rounded-4 shadow-sm">
+            <thead class="table-light">
+              <tr>
+                <th>Product</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th style="min-width:120px;">Quantity</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows}
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4">
+          <div class="mb-3 mb-md-0">
+            <a href="shop.html" class="btn btn-outline-success">
+              <i class="fa-solid fa-arrow-left me-2"></i>Continue Shopping
+            </a>
+          </div>
+          <div class="text-end">
+            <div class="grand-total mb-2">
+              Grand Total: <span id="grandTotal">${formatPrice(grandTotal)}</span>
+            </div>
+            <button class="btn btn-eco" class="btn btn-checkout btn-lg" onclick="goToCheckout()">
+              Proceed to Checkout <i class="fa-solid fa-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+    function goToCheckout() {
+  const cart = JSON.parse(localStorage.getItem('ecomart_cart')) || [];
+  if (cart.length === 0) {
+    alert("Your cart is empty. Please add products before proceeding.");
+    return;
+  }
+  window.location.href = "checkout.html";
+}
+
+    // --- Event Delegation for Cart Actions ---
+    document.addEventListener('DOMContentLoaded', function() {
+      renderCart();
+      updateCartCount();
+
+      // Handle quantity and remove actions
+      document.getElementById('cartContent').addEventListener('click', function(e) {
+        const tr = e.target.closest('tr[data-id]');
+        if (!tr) return;
+        
+        const id = tr.getAttribute('data-id');
+        let cart = getCart();
+        const idx = cart.findIndex(item => item.id == id);
+        if (idx === -1) return;
+
+        // Increase quantity
+        if (e.target.closest('[data-action="increase"]')) {
+          cart[idx].quantity += 1;
+          setCart(cart);
+          renderCart();
+          updateCartCount();
+        }
+        // Decrease quantity
+        else if (e.target.closest('[data-action="decrease"]')) {
+          if (cart[idx].quantity > 1) {
+            cart[idx].quantity -= 1;
+            setCart(cart);
+            renderCart();
+            updateCartCount();
+          } else {
+            // Optionally, confirm removal
+            if (confirm('Remove this item from cart?')) {
+              cart.splice(idx, 1);
+              setCart(cart);
+              renderCart();
+              updateCartCount();
+            }
+          }
+        }
+        // Remove item
+        else if (e.target.closest('.remove-btn')) {
+          if (confirm('Remove this item from cart?')) {
+            cart.splice(idx, 1);
+            setCart(cart);
+            renderCart();
+            updateCartCount();
+          }
+        }
+      });
+
+      // Dummy checkout
+      document.getElementById('cartContent').addEventListener('click', function(e) {
+        if (e.target.id === 'checkoutBtn' || e.target.closest('#checkoutBtn')) {
+          e.preventDefault();
+          alert('Checkout functionality coming soon!');
+        }
+      });
+    });
+
+    // --- Listen for cart changes from other tabs/windows ---
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'ecomart_cart') {
+        renderCart();
+        updateCartCount();
+      }
+    });
+  </script>
+</body>
+</html>
